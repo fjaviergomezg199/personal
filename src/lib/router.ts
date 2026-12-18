@@ -12,7 +12,7 @@ export interface Route {
 }
 
 export function parseHash(hash: string = location.hash): Route {
-  const raw = hash.replace(/^#/, '') || '/hoy';
+  const raw = hash.replace(/^#/, '') || '/calendario';
   const [path, qs] = raw.split('?');
   const clean = path.startsWith('/') ? path : `/${path}`;
   return { path: clean, parts: clean.split('/').filter(Boolean), query: new URLSearchParams(qs ?? '') };

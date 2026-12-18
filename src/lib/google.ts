@@ -127,7 +127,7 @@ export function consumeGoogleRedirect(): RedirectResult | null {
     pending = null;
   }
   localStorage.removeItem(PENDING_KEY);
-  history.replaceState(null, '', location.pathname + location.search + (pending?.route ?? '#/hoy'));
+  history.replaceState(null, '', location.pathname + location.search + (pending?.route ?? '#/calendario'));
   if (!pending || params.get('state') !== pending.state) {
     return { status: 'error', error: 'state_mismatch', silent: false, fallback: false };
   }

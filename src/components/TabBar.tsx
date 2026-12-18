@@ -1,19 +1,19 @@
-import { CalendarDays, CircleCheckBig, Plus, Settings, Sun } from 'lucide-react';
+import { CalendarDays, Plus, Search, Settings, Sun } from 'lucide-react';
 import { calendarDay } from '../lib/calendarState';
 import { navigate, useRoute } from '../lib/router';
 import { openSheet } from './sheets';
 
 const TABS = [
-  { key: 'hoy', label: 'Hoy', Icon: Sun },
   { key: 'calendario', label: 'Calendario', Icon: CalendarDays },
+  { key: 'hoy', label: 'Hoy', Icon: Sun },
   { key: 'add', label: 'Añadir', Icon: Plus },
-  { key: 'habitos', label: 'Hábitos', Icon: CircleCheckBig },
+  { key: 'buscar', label: 'Buscar', Icon: Search },
   { key: 'ajustes', label: 'Ajustes', Icon: Settings },
 ] as const;
 
 export function TabBar() {
   const route = useRoute();
-  const current = route.parts[0] === 'agenda' ? 'calendario' : (route.parts[0] ?? 'hoy');
+  const current = route.parts[0] === 'agenda' ? 'calendario' : (route.parts[0] ?? 'calendario');
   return (
     <nav className="tabbar" aria-label="Secciones">
       <div className="tabbar-inner">

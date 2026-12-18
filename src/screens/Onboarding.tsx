@@ -47,7 +47,7 @@ export function Onboarding() {
   const finish = () => {
     for (const p of picks) addCategory(p.name, p.color, p.emoji);
     updateSettings({ name: name.trim(), onboarded: true });
-    location.hash = '#/hoy';
+    location.hash = '#/calendario';
   };
 
   return (
@@ -62,7 +62,7 @@ export function Onboarding() {
         <>
           <img src="icons/icon-192.png" alt="" width={72} height={72} style={{ borderRadius: 18, marginTop: 28 }} />
           <h1>Hola 👋 Esto es Día a Día</h1>
-          <p className="lead">Tu agenda: el día, la semana y el mes de un vistazo, cada cosa del color de su categoría. Y tus hábitos.</p>
+          <p className="lead">Tu calendario del mes, cada cosa del color de su categoría.</p>
           <div className="field">
             <label htmlFor="ob-name">¿Cómo te llamas?</label>
             <input
@@ -99,7 +99,7 @@ export function Onboarding() {
                 try {
                   const r = await importBackup(f);
                   toast(`Copia restaurada: ${r.entries} cosas en el calendario y ${r.categories} categorías`);
-                  location.hash = '#/hoy';
+                  location.hash = '#/calendario';
                 } catch (err) {
                   toast((err as Error).message);
                 }

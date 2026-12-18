@@ -49,7 +49,7 @@ function DriveRestoreSheet({ onClose }: { onClose: () => void }) {
       const r = await restoreFromDrive(c);
       toast(`Copia recuperada: ${r.entries} cosas en el calendario${r.categories ? ` y ${r.categories} categorías` : ''}`, { duration: 6000 });
       onClose();
-      navigate('/hoy');
+      navigate('/calendario');
     } catch (err) {
       const d = describeDriveError(err);
       setProblem({ message: d.status === 'error' ? d.message : 'No se pudo recuperar la copia. Inténtalo otra vez.' });
@@ -80,7 +80,7 @@ function DriveRestoreSheet({ onClose }: { onClose: () => void }) {
       {copies && copies.length > 0 && (
         <>
           <p className="small muted" style={{ marginTop: 0 }}>
-            Elige la copia. Se recupera todo: el calendario, las categorías, los cumpleaños y los hábitos.
+            Elige la copia. Se recupera todo: el calendario, las categorías y los cumpleaños.
           </p>
           <div className="list">
             {copies.map((c, i) => (

@@ -520,7 +520,7 @@ function AboutCard() {
         onClick={async () => {
           const ok = await confirmDialog({
             title: '¿Borrar todos los datos?',
-            message: 'Se borrará todo lo de la app en este móvil: el calendario, las categorías, los hábitos y los cumpleaños. Haz antes una copia.',
+            message: 'Se borrará todo lo de la app en este móvil: el calendario, las categorías y los cumpleaños. Haz antes una copia.',
             confirm: 'Borrar todo',
             danger: true,
           });
@@ -528,7 +528,7 @@ function AboutCard() {
           clearToken();
           replaceState(createInitialState());
           await kv.set('state', createInitialState());
-          location.hash = '#/hoy';
+          location.hash = '#/calendario';
         }}
       >
         Borrar todos los datos

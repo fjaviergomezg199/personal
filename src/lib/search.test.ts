@@ -31,7 +31,8 @@ describe('buscador', () => {
     expect(searchAll(state, '2sigma', '2026-10-21')[0].hits.map((h) => h.title)).toEqual(['Clase de Historia']);
     expect(searchAll(state, 'marta', '2026-10-21')[0].hits[0].go).toEqual({ sheet: { type: 'birthday', id: 'b1' } });
     expect(searchAll(state, 'rosalia', '2026-10-21')[0].hits[0].detail).toContain('22 oct');
-    expect(searchAll(state, 'leer', '2026-10-21')[0]).toMatchObject({ key: 'habits', hits: [{ title: 'Leer 20 minutos', go: { path: '/habitos' } }] });
+    // Los hábitos ya no salen en la app
+    expect(searchAll(state, 'leer', '2026-10-21')).toEqual([]);
   });
 
   it('trozo de texto alrededor de lo buscado', () => {

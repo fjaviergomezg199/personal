@@ -11,7 +11,6 @@ import { nextOccurrence } from './lib/recurrence';
 import { navigate, useRoute } from './lib/router';
 import { maybeAutoReconnect, runDriveBackup, runSync } from './lib/syncRunner';
 import { Calendar } from './screens/Calendar';
-import { HabitsScreen } from './screens/Habits';
 import { Onboarding } from './screens/Onboarding';
 import { Search } from './screens/Search';
 import { Settings } from './screens/Settings';
@@ -47,11 +46,11 @@ export function App() {
 
   const [section] = route.parts;
   let screen;
-  if (section === 'calendario' || section === 'agenda') screen = <Calendar />;
-  else if (section === 'habitos') screen = <HabitsScreen />;
+  // La pantalla principal es el calendario del mes
+  if (section === 'hoy') screen = <Today />;
   else if (section === 'ajustes') screen = <Settings />;
   else if (section === 'buscar') screen = <Search />;
-  else screen = <Today />;
+  else screen = <Calendar />;
 
   return (
     <div className="app">
@@ -256,7 +255,7 @@ function useSharedText() {
     const q = new URLSearchParams(location.search);
     const parts = [q.get('title'), q.get('text'), q.get('url')].filter((x): x is string => !!x && !!x.trim());
     if (!parts.length) return null;
-    history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + (location.hash || '#/hoy'));
+    history.replaceState(null, '', location.pathname.replace(/index\.html$/, '') + (location.hash || '#/calendario'));
     return Array.from(new Set(parts)).join('\n');
   });
   return { text, clear: () => setText(null) };

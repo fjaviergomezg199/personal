@@ -85,11 +85,5 @@ export function searchAll(s: AppState, query: string, today: ISODate): HitGroup[
       .map<Hit>((b) => ({ key: `b${b.id}`, emoji: '🎂', title: `Cumpleaños de ${b.name}`, detail: `${b.day}/${b.month}${b.notes ? ` · ${snippet(b.notes, query, 50)}` : ''}`, go: { sheet: { type: 'birthday', id: b.id } } })),
   );
 
-  push(
-    'habits',
-    'Hábitos',
-    s.habits.filter((h) => has(h.name)).map<Hit>((h) => ({ key: `h${h.id}`, emoji: h.emoji, title: h.name, detail: 'Hábito', go: { path: '/habitos' } })),
-  );
-
   return groups;
 }

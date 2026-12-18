@@ -9,7 +9,7 @@ import { addDays, addMonths, capitalize, daysBetween, formatLong, formatShort, f
 import { navigate, useRoute } from '../lib/router';
 import { useToday } from '../lib/useToday';
 import { agendaForRange, itemTitle, sortedCategories, spanOf, type AgendaItem } from '../store/selectors';
-import { toggleCategoryHidden, updateSettings, useApp } from '../store/store';
+import { toggleCategoryHidden, useApp } from '../store/store';
 import type { CalendarView, ISODate } from '../store/types';
 
 const VIEWS: { value: CalendarView; label: string }[] = [
@@ -28,14 +28,13 @@ function toneOf(i: AgendaItem): { className: string; style?: CSSProperties } {
 const isDone = (i: AgendaItem) => i.kind === 'entry' && i.done;
 
 export function Calendar() {
-  const state = useApp();
   const today = useToday();
   const route = useRoute();
-  const view = state.settings.calendarView ?? 'month';
+  // Siempre se abre en el mes; semana y día, a un toque
+  const [view, setView] = useState<CalendarView>('month');
   const [day, setDay] = useState<ISODate>(() => route.query.get('dia') ?? calendarDay() ?? today);
   useEffect(() => setCalendarDay(day), [day]);
 
-  const setView = (v: CalendarView) => updateSettings({ calendarView: v });
   const move = (n: number) => setDay((d) => (view === 'month' ? addMonths(`${d.slice(0, 7)}-01`, n) : addDays(d, view === 'week' ? 7 * n : n)));
   const goToday = () => setDay(today);
 

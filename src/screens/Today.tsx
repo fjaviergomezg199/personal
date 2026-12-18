@@ -11,10 +11,9 @@ import { useTick, useToday } from '../lib/useToday';
 import { agendaForDate, categoryMap, itemTitle, pendingEntries, type AgendaItem } from '../store/selectors';
 import { toggleEntryDone, useApp } from '../store/store';
 import type { ISODate } from '../store/types';
-import { HabitsToday } from './Habits';
 import { GoogleBanner, GoogleStatusButton } from './GoogleStatus';
 
-/** Lo de hoy: qué toca, lo que quedó de otros días, los hábitos y lo de mañana. */
+/** Lo de hoy: qué toca, lo que quedó de otros días y lo de mañana. */
 export function Today() {
   const state = useApp();
   const today = useToday();
@@ -43,7 +42,6 @@ export function Today() {
   const items = useMemo(() => agendaForDate(state, today), [state, today]);
   const tomorrow = useMemo(() => agendaForDate(state, addDays(today, 1)), [state, today]);
   const name = state.settings.name;
-  const hasHabits = state.habits.some((h) => !h.archived);
 
   return (
     <div className="screen">
@@ -112,8 +110,6 @@ export function Today() {
         )}
       </div>
 
-      {hasHabits && <HabitsToday today={today} />}
-
       <div className="section">
         <SectionHead title="Mañana" count={tomorrow.length || undefined} />
         {tomorrow.length ? (
@@ -134,13 +130,6 @@ export function Today() {
         )}
       </div>
 
-      {!hasHabits && (
-        <p className="hint center mt24">
-          <button className="link-btn" onClick={() => navigate('/habitos')}>
-            ¿Quieres llevar algún hábito? (beber agua, leer…)
-          </button>
-        </p>
-      )}
       <RefreshHint />
     </div>
   );

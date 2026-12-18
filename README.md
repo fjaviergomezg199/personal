@@ -1,6 +1,6 @@
 # Día a Día 📅
 
-Una agenda para el móvil: **el día, la semana y el mes de un vistazo**, cada cosa del color de su categoría. Se apunta escribiendo como hablas, las categorías las creas tú al guardar (`#2sigma`, `#running`…) y los planes largos —un plan de entrenos, de estudio— entran de una vez desde un **JSON**. Con **hábitos** y conectable con **Google Calendar**.
+Una agenda para el móvil: **al abrirla, el calendario del mes**, cada cosa del color de su categoría. Se apunta escribiendo como hablas, las categorías las creas tú al guardar (`#2sigma`, `#running`…) y los planes largos —un plan de entrenos, de estudio— entran de una vez desde un **JSON**. Conectable con **Google Calendar**.
 
 Es una *app web instalable* (PWA): se abre desde un enlace, se añade a la pantalla de inicio del iPhone o Android y funciona como una app normal, también sin conexión. **Cada persona tiene la suya**: los datos se guardan en su propio móvil.
 
@@ -10,10 +10,10 @@ Es una *app web instalable* (PWA): se abre desde un enlace, se añade a la panta
 
 | Pantalla | Para qué |
 |---|---|
-| **Hoy** | Arriba, **📌 Pendientes**: lo apuntado sin día (una llamada, algo para leer…) y lo que se quedó sin hacer de otros días, a la vista hasta que se hace; se ven tres y «Ver todas», con la primera línea de las notas. **«Mover»** lo pasa de un toque a hoy, mañana, otro día de la semana (diciendo lo que ya tiene cada uno), otro del calendario o lo deja sin día. Debajo, tu día en una lista: lo que ya pasó en una línea, la hora de ahora y lo que viene. Luego, los hábitos (se marcan con un toque) y lo de mañana. |
-| **Calendario** | **Mes, Semana y Día.** En el mes, cada día con sus cosas en chips de colores (lo de varios días, como una barra); al tocar un día ves su lista debajo y, al volver a tocarlo, el día entero. La semana es una lista: los 7 días, cada uno con sus cosas una detrás de otra (con su hora solo si la tienen) y un ＋ para añadir en ese día; los días sin nada ocupan una línea. El día, igual. Se desliza a los lados para cambiar de mes, semana o día, y arriba se ven u ocultan las categorías. |
+| **Calendario** (la pantalla principal) | Se abre siempre en el **mes**: cada día con sus cosas en chips de colores (lo de varios días, como una barra); al tocar un día ves su lista debajo y, al volver a tocarlo, el día entero. Semana y Día, a un toque. Se desliza a los lados para cambiar de mes, y arriba se ven u ocultan las categorías. |
+| **Hoy** | Arriba, **📌 Pendientes**: lo apuntado sin día (una llamada, algo para leer…) y lo que se quedó sin hacer de otros días, a la vista hasta que se hace; se ven tres y «Ver todas», con la primera línea de las notas. **«Mover»** lo pasa de un toque a hoy, mañana, otro día de la semana (diciendo lo que ya tiene cada uno), otro del calendario o lo deja sin día. Debajo, tu día en una lista: lo que ya pasó en una línea, la hora de ahora y lo que viene. Luego, lo de mañana. |
 | **＋** | Añadir escribiendo o dictando como hablas (ver abajo). En el calendario, añade en el día que estás viendo. |
-| **Hábitos** | Los de hoy para marcar, cómo vas (racha, % y el historial de las últimas semanas) y crear o cambiar hábitos. |
+| **Buscar** | Busca en el calendario (también por categoría) y en los cumpleaños. |
 | **Ajustes** | Categorías, importar al calendario, cumpleaños, avisos, Google Calendar, copia de seguridad y apariencia. |
 
 ### Añadir en una frase
@@ -58,13 +58,9 @@ Si no tienes el JSON, pídeselo a ChatGPT o a Claude: el botón *Copiar instrucc
 - También vale con **días relativos**: `{"semana": 2, "dia": "jueves", ...}` o `{"dia": 3, ...}`, o semanas con sus sesiones dentro (`{"plan": [{"semana": 1, "categoria": "Running", "sesiones": [{"dia": "lunes", "titulo": "Rodaje 5 km"}]}]}`). Entonces la app pregunta qué día empieza.
 - Las claves pueden ir en español o en inglés (`date`, `time`, `title`, `category`…), y también entiende una lista o una tabla de texto (`Lunes 2/11 | 19:00 | Rodaje`).
 
-### Hábitos
-
-Beber agua, leer, estirar… cada uno con sus días, su objetivo (veces o vasos al día) y su color. Se marcan con un toque en *Hoy* o en *Hábitos*. La racha tiene **comodín**: un día fallado de vez en cuando no la rompe.
-
 ### Buscar y atajos
 
-La 🔍 busca en el calendario (también por categoría), los cumpleaños y los hábitos. Manteniendo pulsado el icono de la app: *Añadir*, *Calendario*, *Importar* y *Buscar*. En Android también se puede *Compartir → Día a Día* un texto desde otra app para apuntarlo o importarlo.
+La 🔍 busca en el calendario (también por categoría) y los cumpleaños. Manteniendo pulsado el icono de la app: *Añadir*, *Calendario*, *Importar* y *Buscar*. En Android también se puede *Compartir → Día a Día* un texto desde otra app para apuntarlo o importarlo.
 
 ---
 
